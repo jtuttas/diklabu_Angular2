@@ -18,6 +18,24 @@ Change the Server in AppComponent and run `npm start` for a dev server. Navigate
 
 ## Docker Deployment
 
+### Automatisches Build via GitHub Actions
+Bei jedem Push auf `master` oder `main` wird automatisch ein Docker Image gebaut und in die GitHub Container Registry (ghcr.io) gepusht.
+
+Das Image kann dann wie folgt verwendet werden:
+
+```bash
+# Image von GitHub Container Registry pullen
+docker pull ghcr.io/jtuttas/diklabu-angular:latest
+
+# Container starten
+docker run -d \
+  -p 80:80 \
+  -p 443:443 \
+  -v ./config:/etc/nginx/ssl:ro \
+  --name diklabu \
+  ghcr.io/jtuttas/diklabu-angular:latest
+```
+
 ### Vorbereitung für HTTPS
 Erstelle ein `config`-Verzeichnis und platziere deine Zertifikate dort:
 
