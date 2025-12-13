@@ -18,16 +18,15 @@ updates:
     ignore:
       # form-data kann nicht aktualisiert werden wegen @angular/cli@1.3.2
       - dependency-name: "form-data"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       # request ist deprecated und kann nicht aktualisiert werden
       - dependency-name: "request"
-        update-types: ["version-update:semver-major"]
       # Alte Angular CLI Version
       - dependency-name: "@angular/cli"
-        update-types: ["version-update:semver-major"]
       # Protractor ist deprecated
       - dependency-name: "protractor"
-        update-types: ["version-update:semver-major"]
       # node-sass ist deprecated, aber für Angular 4 notwendig
       - dependency-name: "node-sass"
-        update-types: ["version-update:semver-major"]
+      # Weitere transitive Dependencies, die nicht aktualisiert werden können
+      - dependency-name: "tough-cookie"
+      - dependency-name: "http-signature"
+      - dependency-name: "qs"
