@@ -18,8 +18,8 @@ export class NotenService {
 
   getCurrentYear() {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/schuljahr";  // URL to web API
     return this.http.get(this.url,{headers: headers})
@@ -28,8 +28,8 @@ export class NotenService {
 
   getGrades(kname:string,idSchuljahr:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/noten/"+kname+"/"+idSchuljahr;  // URL to web API
     console.log("get Grades  URL="+this.url);
@@ -39,8 +39,8 @@ export class NotenService {
 
   setGrade(grade:Grade,idCourse:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/noten/"+idCourse;  // URL to web API
     console.log("get Grades  URL="+this.url);
@@ -50,8 +50,8 @@ export class NotenService {
 
   deleteGrade(grade:Grade) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/noten/"+grade.ID_LERNFELD+"/"+grade.ID_SCHUELER;  // URL to web API
     console.log("get Grades  URL="+this.url);
     return this.http.delete(this.url,{headers: headers})

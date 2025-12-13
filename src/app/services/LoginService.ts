@@ -55,8 +55,8 @@ export class LoginService {
 
   performLogout(user:string,password:string): Observable<Login>  {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/auth/logout/";  // URL to web API
     console.log("LooutURL:"+this.url);

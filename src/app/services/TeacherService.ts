@@ -22,8 +22,8 @@ export class TeacherService {
 
   getTeachers(): Observable<Teacher[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/lehrer/";  // URL to web API
     console.log("get Teacher URL="+this.url);
@@ -33,8 +33,8 @@ export class TeacherService {
 
   getCoursesOfTeacher(tid:String): Observable<Course[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/klassenlehrer/"+tid+"/false";  // URL to web API
     console.log("get Teacher URL="+this.url);
@@ -45,8 +45,8 @@ export class TeacherService {
 
   getTeachersOfCourse(course:Course): Observable<Teacher[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/lehrer/"+course.id;  // URL to web API
     console.log("get Teacher URL="+this.url);
@@ -57,8 +57,8 @@ export class TeacherService {
   addTeacherToCourse(teacher:Teacher,course:Course) {
     console.log("Add Teacher: "+JSON.stringify(teacher)+ " to course "+JSON.stringify(course));
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/verwaltung/lehrer/add/";  // URL to web API
     console.log("URL="+this.url);
     var body = {ID_LEHRER: teacher.id, ID_KLASSE:course.id};
@@ -69,8 +69,8 @@ export class TeacherService {
   removeTeacherFromCourse(teacher:Teacher,course:Course) {
     console.log("Remove Teacher: "+JSON.stringify(teacher)+ " to course "+JSON.stringify(course));
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/verwaltung/lehrer/"+teacher.id+"/"+course.id;  // URL to web API
     console.log("URL="+this.url);
     return this.http.delete(this.url,{headers: headers})

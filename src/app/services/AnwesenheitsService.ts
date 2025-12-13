@@ -27,8 +27,8 @@ export class AnwesenheitsService {
   getAnwesenheit(): Observable<Anwesenheit[]> {
 
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/"+CourseBookComponent.courseBook.course.KNAME+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate)+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.toDate);  // URL to web API
     console.log("URL="+this.url);
 
@@ -41,8 +41,8 @@ export class AnwesenheitsService {
 
   getTodaysAnwesenheit(): Observable<Anwesenheit[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/"+CourseBookComponent.courseBook.course.KNAME;  // URL to web API
     console.log("URL="+this.url);
 
@@ -55,8 +55,8 @@ export class AnwesenheitsService {
 
   getTermiondaten(idFilter1:number,idFilter2:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/noauth/termine/"+CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate)+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.toDate)+"/"+idFilter1+"/"+idFilter2;  // URL to web API
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
@@ -68,8 +68,8 @@ export class AnwesenheitsService {
 
   getTermine() {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/noauth/termine/"
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
@@ -101,8 +101,8 @@ export class AnwesenheitsService {
   setAnwesenheit(anwesenheit: Anwesenheitseintrag) {
     console.log("set Anwesneheit: "+JSON.stringify(anwesenheit));
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/";  // URL to web API
     console.log("URL="+this.url);
     return this.http.post(this.url,anwesenheit,{headers: headers})
@@ -114,8 +114,8 @@ export class AnwesenheitsService {
 
   deleteAnwesenheit(anwesenheit: Anwesenheitseintrag) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER + "Diklabu/api/v1/anwesenheit/" + anwesenheit.ID_SCHUELER + "/" + anwesenheit.DATUM.substring(0,anwesenheit.DATUM.indexOf("T"));  // URL to web API
     console.log("DELETE URL=" + this.url);
     return this.http.delete(this.url,{headers: headers}).subscribe((res) => {

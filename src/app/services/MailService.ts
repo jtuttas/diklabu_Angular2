@@ -42,8 +42,8 @@ export class MailService {
 
   sendMail(mail:MailObject) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/MailServlet";  // URL to web API
 
     console.log("body="+mail.getBody());

@@ -35,8 +35,8 @@ export class PupilDetailService {
 
   getSPupilDetails(id:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/sauth/"+id;  // URL to web API
     return this.http.get(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));
@@ -44,8 +44,8 @@ export class PupilDetailService {
 
   getSPupilImage(id:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/sauth/bild64/"+id;  // URL to web API
     return this.http.get(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));
@@ -53,8 +53,8 @@ export class PupilDetailService {
 
   getPupilDetails(id:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/schueler/"+id;  // URL to web API
     return this.http.get(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));
@@ -62,8 +62,8 @@ export class PupilDetailService {
 
   getPupilImage(id:number) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/schueler/bild64/"+id;  // URL to web API
     return this.http.get(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));
@@ -71,8 +71,8 @@ export class PupilDetailService {
 
   setInfo(id, bem) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json; charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json; charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/schueler/"+id;  // URL to web API
     var body={id: id,info: bem};
     return this.http.post(this.url,JSON.stringify(body),{headers: headers})

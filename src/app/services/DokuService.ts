@@ -35,8 +35,8 @@ export class DokuService {
 
   getDoku(body) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", "" + CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type", "application/x-www-form-urlencoded;  charset=UTF-8");
+    headers = headers.append("auth_token", "" + CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type", "application/x-www-form-urlencoded;  charset=UTF-8");
 
     return this.http.post(Config.SERVER+"Diklabu/DokuServlet",body,{headers: headers, responseType: 'blob'})
       .pipe(

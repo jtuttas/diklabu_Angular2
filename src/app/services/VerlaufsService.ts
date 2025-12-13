@@ -20,8 +20,8 @@ export class VerlaufsService {
 
   getVerlauf(): Observable<Verlauf[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER + "/Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate);
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
@@ -30,8 +30,8 @@ export class VerlaufsService {
 
   deleteVerlauf(v: Verlauf): Observable<Verlauf[]> {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER + "/Diklabu/api/v1/verlauf/" + v.ID
     console.log("URL="+this.url);
     return this.http.delete(this.url,{headers: headers})
@@ -59,8 +59,8 @@ export class VerlaufsService {
 
   newVerlauf(v: Verlauf) {
     var headers = new HttpHeaders();
-    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+ 'Diklabu/api/v1/verlauf/'
     console.log("URL="+this.url);
     return this.http.post(this.url,JSON.stringify(v),{headers: headers})
