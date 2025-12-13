@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  diklabu-angular:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: diklabu-angular
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
