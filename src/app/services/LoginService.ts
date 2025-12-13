@@ -1,10 +1,11 @@
 import { Injectable }              from '@angular/core';
-import { HttpClient }          from '@angular/common/http';
+import { HttpClient, HttpHeaders }          from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 import {AppComponent} from "../app.component";
 import {Login} from "../data/Login";
 import {CourseBookComponent} from "../CourseBookComponent";
-import {Headers} from '@angular/common/http';
 import {Config} from "../data/Config";
 
 
@@ -46,10 +47,7 @@ export class LoginService {
     if (error.error instanceof ErrorEvent) {
       errMsg = `Error: ${error.error.message}`;
     } else {
-      errMsg = `Error Code: ${error.status}
-Message: ${error.message}`;
-    } else {
-      errMsg = error.message ? error.message : error.toString();
+      errMsg = `Error Code: ${error.status}\nMessage: ${error.message}`;
     }
     console.error(errMsg);
     return throwError(() => new Error(errMsg));

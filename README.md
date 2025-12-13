@@ -1,6 +1,6 @@
 # Diklabu
 
-Ein Client für das Diklabu auf der Basis von Angular 2 
+Ein Client für das Diklabu auf der Basis von Angular 14 
 ## Unterrichtsverlauf
 ![alt text](https://raw.githubusercontent.com/jtuttas/diklabu_Angular2/master/verlauf.PNG "Logo Title Text 1")
 
@@ -9,6 +9,12 @@ Ein Client für das Diklabu auf der Basis von Angular 2
 
 ## Anwesenheit am aktuellen Tag
 ![alt text](https://raw.githubusercontent.com/jtuttas/diklabu_Angular2/master/anwesenheitheute.PNG "Logo Title Text 1")
+
+## Anforderungen
+
+- Node.js Version 18 oder höher
+- npm Version 8 oder höher
+- Angular CLI 14
 
 ## Init the diklabu
 Start `npm install` to download the components.

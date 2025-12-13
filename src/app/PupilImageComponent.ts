@@ -50,7 +50,7 @@ export class PupilImageComponent {
         });
     }
   }
-  private onBeforeSend(event) {
+  onBeforeSend(event) {
     console.log("On BeforeSend!")
     event.xhr.setRequestHeader("auth_token", ""+CourseBookComponent.courseBook.auth_token);
   }
