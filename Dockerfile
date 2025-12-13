@@ -26,11 +26,14 @@ FROM nginx:alpine
 # Build-Dateien aus der Build-Stage kopieren
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# SSL-Verzeichnis erstellen
+RUN mkdir -p /etc/nginx/ssl
+
 # Nginx Konfiguration kopieren
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Port 80 exponieren
-EXPOSE 80
+# Port 80 und 443 exponieren
+EXPOSE 80 443
 
 # Nginx starten
 CMD ["nginx", "-g", "daemon off;"]

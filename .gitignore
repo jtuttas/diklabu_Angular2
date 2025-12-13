@@ -41,3 +41,10 @@ yarn-error.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# SSL Zertifikate
+/ssl/*.cert
+/ssl/*.key
+/ssl/*.pem
+config/server.cert
+config/server.key

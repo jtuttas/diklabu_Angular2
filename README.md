@@ -18,6 +18,14 @@ Change the Server in AppComponent and run `npm start` for a dev server. Navigate
 
 ## Docker Deployment
 
+### Vorbereitung für HTTPS
+Erstelle ein `config`-Verzeichnis und platziere deine Zertifikate dort:
+
+```bash
+mkdir config
+# Kopiere server.cert und server.key in das config-Verzeichnis
+```
+
 ### Mit Docker
 Die Anwendung kann einfach mit Docker bereitgestellt werden:
 
@@ -25,16 +33,25 @@ Die Anwendung kann einfach mit Docker bereitgestellt werden:
 # Docker Image bauen
 docker build -t diklabu-angular .
 
-# Container starten
-docker run -d -p 4200:80 --name diklabu diklabu-angular
+# Container mit HTTPS starten
+docker run -d \
+  -p 80:80 \
+  -p 443:443 \
+  -v $(pwd)/config:/etc/nginx/ssl:ro \
+  --name diklabu \
+  diklabu-angular
 ```
 
-Die Anwendung ist dann unter `http://localhost:4200` erreichbar.
+Die Anwendung ist dann unter `https://localhost` erreichbar (HTTP wird automatisch zu HTTPS weitergeleitet).
 
-### Mit Docker Compose
+### Mit Docker Compose (empfohlen)
 Alternativ kann Docker Compose verwendet werden:
 
 ```bash
+# Stelle sicher, dass die Zertifikate im config-Verzeichnis liegen
+mkdir -p config
+# Kopiere server.cert und server.key nach config/
+
 # Container bauen und starten
 docker-compose up -d
 
@@ -45,6 +62,6 @@ docker-compose down
 docker-compose logs -f
 ```
 
-Die Anwendung ist dann unter `http://localhost:4200` erreichbar.
+Die Anwendung ist dann unter `https://localhost` erreichbar.
 
 

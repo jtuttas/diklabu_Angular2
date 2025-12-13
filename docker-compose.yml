@@ -7,7 +7,11 @@ services:
       dockerfile: Dockerfile
     container_name: diklabu-angular
     ports:
-      - "4200:80"
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Zertifikate als Volume mounten
+      - ./config:/etc/nginx/ssl:ro
     restart: unless-stopped
     environment:
       - NODE_ENV=production
