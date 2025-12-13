@@ -1,12 +1,11 @@
 import {Component} from "@angular/core";
-import {MenuItem} from "primeng/primeng";
-import {Http, Headers} from "@angular/http";
+import {MenuItem} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {AppComponent} from "./app.component";
 import {CourseBook} from "./data/CourseBook";
 import {HttpErrorResponse} from "@angular/common/http";
 import {DokuService} from "./services/DokuService";
-import {Observable} from "rxjs/Observable";
+import {Observable} from "rxjs";
 import * as FileSaver from 'file-saver';
 
 @Component({

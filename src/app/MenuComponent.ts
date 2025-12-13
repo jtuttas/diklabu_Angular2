@@ -1,16 +1,15 @@
 import {Component, Input} from "@angular/core";
-import {MenuItem} from "primeng/primeng";
+import {MenuItem} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {LoginService} from "./services/LoginService";
 import {ActivatedRoute, Router} from "@angular/router";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {CourseSelectComponent} from "./CourseSelectComponent";
 import {Config} from "./data/Config";
 
 @Component({
   selector: 'menu',
-  styles: ['.my {text-align: left;}'+
-  '.topleft { position: absolute; left:4px;top:4px;'],
+  styles: ['.my {text-align: left;} .topleft { position: absolute; left:4px;top:4px;}'],
   template: '<div class="topleft"><p-tieredMenu #menu popup="popup" [model]="items" class="my"></p-tieredMenu>\n' +
   '<button type="button" pButton icon="fa fa-list" label="Menu" (click)="menu.toggle($event)"></button></div>'
 })

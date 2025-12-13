@@ -1,7 +1,7 @@
 import {Component, ViewChild} from "@angular/core";
 import {SharedService} from "./services/SharedService";
-import {MessageService} from "primeng/components/common/messageservice";
-import {Subscription} from "rxjs/Subscription";
+import {MessageService} from "primeng/api";
+import {Subscription} from "rxjs";
 import {Betrieb} from "./data/Betrieb";
 import {CourseService} from "./services/CourseService";
 import {CourseBookComponent} from "./CourseBookComponent";

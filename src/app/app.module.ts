@@ -11,7 +11,6 @@ import {DurationPickerComponent} from "./DurationPickerComponent";
 import {HttpClientModule} from "@angular/common/http";
 import {LFSelectComponent} from "./LFSelectComponent";
 import {NewVerlaufComponent} from "./NewVerlaufComponent";
-import {HttpModule, RequestOptions, XHRBackend} from "@angular/http";
 import {ListVerlaufComponent} from "./ListVerlaufComponent";
 import 'hammerjs';
 
@@ -21,14 +20,27 @@ import {CourseBookComponent} from "./CourseBookComponent";
 import {SharedService} from "./services/SharedService";
 import {AnwesenheitsComponent} from "./AnwesenheitsComponent";
 import {PupilService} from "./services/PupilService";
-import {
-  ButtonModule, CalendarModule, DataGridModule, DataListModule, DataTableModule, DialogModule, FileUploadModule,
-  GrowlModule, InputSwitchModule,
-  InputTextareaModule,
-  InputTextModule,
-  MenuModule, OrderListModule, PanelModule, PasswordModule, PickListModule, ProgressSpinnerModule,
-  SharedModule, SplitButtonModule, TieredMenuModule, TooltipModule
-} from "primeng/primeng";
+import {ButtonModule} from "primeng/button";
+import {CalendarModule} from "primeng/calendar";
+import {DataViewModule} from "primeng/dataview";
+import {DialogModule} from "primeng/dialog";
+import {FileUploadModule} from "primeng/fileupload";
+import {ToastModule} from "primeng/toast";
+import {InputSwitchModule} from "primeng/inputswitch";
+import {InputTextareaModule} from "primeng/inputtextarea";
+import {InputTextModule} from "primeng/inputtext";
+import {MenuModule} from "primeng/menu";
+import {OrderListModule} from "primeng/orderlist";
+import {PanelModule} from "primeng/panel";
+import {PasswordModule} from "primeng/password";
+import {PickListModule} from "primeng/picklist";
+import {ProgressSpinnerModule} from "primeng/progressspinner";
+import {SplitButtonModule} from "primeng/splitbutton";
+import {TieredMenuModule} from "primeng/tieredmenu";
+import {TooltipModule} from "primeng/tooltip";
+import {DropdownModule} from "primeng/dropdown";
+import {TableModule} from "primeng/table";
+
 import {AnwesenheitsService} from "./services/AnwesenheitsService";
 import {LoginComponent} from "./LoginComponent";
 import {LoginService} from "./services/LoginService";
@@ -49,7 +61,6 @@ import {PlanDialog} from "./PlanDialog";
 import {CourseInfoDialog} from "./CourseInfoDialog";
 import {MenuComponent} from "./MenuComponent";
 import {VerlaufComponent} from "./VerlaufComponent";
-import {DropdownModule} from "primeng/components/dropdown/dropdown";
 import {VerlaufDeleteDialog} from "./VerlaufDeleteDialog";
 import {TodayAnwesenheitsComponente} from "./TodayAnwesenheitsComponente";
 import {FehlzeitenComponent} from "./FehlzeitenComponent";
@@ -61,7 +72,6 @@ import {PupilLoginComponent} from "./PupilLoginComponent";
 import {LoaderComponent} from "./loader/loader.component";
 import {LoaderService} from "./loader/loader.service";
 import {HttpService} from "./loader/HttpService";
-import {httpServiceFactory} from "./loader/http-service.factory";
 import {KurszugehoerigkeitComponent} from "./KurszugehoerigkeitComponent";
 import {PupilDetailEditDialog} from "./PupilDetailEditDialog";
 import {LehrerzugehoerigkeitComponent} from "./LehrerzugehoerigkeitComponent";
@@ -82,29 +92,52 @@ import {PortfolioComponent} from "./PortfolioComponent";
     LoaderComponent, KurszugehoerigkeitComponent, PupilDetailEditDialog, LehrerzugehoerigkeitComponent, PortfolioComponent
   ],
   imports: [
-    BrowserModule, NgbModule.forRoot(), FormsModule,
-    BrowserAnimationsModule
-    ,HttpClientModule,HttpModule, DataTableModule, SharedModule,
-    GrowlModule,routing, DialogModule, ButtonModule, InputTextModule,
-    InputTextareaModule, FileUploadModule,SplitButtonModule,TooltipModule,MenuModule,PasswordModule, CalendarModule, DropdownModule,
-    DataListModule, OrderListModule, TieredMenuModule, DataGridModule, PanelModule, ProgressSpinnerModule, ProgressSpinnerModule,
-    PickListModule, InputSwitchModule,
+    BrowserModule, 
+    NgbModule, 
+    FormsModule,
+    BrowserAnimationsModule,
+    HttpClientModule, 
+    TableModule,
+    ToastModule,
+    routing, 
+    DialogModule, 
+    ButtonModule, 
+    InputTextModule,
+    InputTextareaModule, 
+    FileUploadModule,
+    SplitButtonModule,
+    TooltipModule,
+    MenuModule,
+    PasswordModule, 
+    CalendarModule, 
+    DropdownModule,
+    DataViewModule, 
+    OrderListModule, 
+    TieredMenuModule, 
+    PanelModule, 
+    ProgressSpinnerModule,
+    PickListModule, 
+    InputSwitchModule,
   ],
   exports: [
 
   ],
   providers: [
-    SharedService,AppComponent, PupilService, AnwesenheitsService, LoginService, AuthenticationGuard, VerlaufsService,
-    MailService,  PupilDetailService, DokuService, CourseService, NotenService, TeacherService,
+    SharedService,
+    AppComponent, 
+    PupilService, 
+    AnwesenheitsService, 
+    LoginService, 
+    AuthenticationGuard, 
+    VerlaufsService,
+    MailService,  
+    PupilDetailService, 
+    DokuService, 
+    CourseService, 
+    NotenService, 
+    TeacherService,
     LoaderService,
-    {
-      provide: HttpService,
-      useFactory: httpServiceFactory,
-      deps: [XHRBackend, RequestOptions, LoaderService ]
-    }
-  ],
-  entryComponents: [
-
+    HttpService
   ],
   bootstrap: [AppComponent]
 })

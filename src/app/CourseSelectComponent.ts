@@ -2,15 +2,15 @@ import {Component, EventEmitter, Input, Output, ViewChild, ViewContainerRef} fro
 import {Course} from "./data/Course";
 import {AppComponent} from "./app.component";
 import {HttpClient, HttpErrorResponse} from "@angular/common/http";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {PupilService} from "./services/PupilService";
 import {Pupil} from "./data/Pupil";
 import {MailObject} from "./data/MailObject";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {CourseService} from "./services/CourseService";
-import {SelectItem} from "primeng/primeng";
+import {SelectItem} from "primeng/api";
 import {Config} from "./data/Config";
-import {Headers} from "@angular/http";
+import {HttpHeaders} from "@angular/common/http";
 import {TeacherService} from "./services/TeacherService";
 import {Router} from "@angular/router";
 

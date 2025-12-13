@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, Output} from "@angular/core";
 import {MailObject} from "./data/MailObject";
 import {MailService} from "./services/MailService";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {Verlauf} from "./data/Verlauf";
 
 @Component({

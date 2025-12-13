@@ -1,6 +1,6 @@
 import {CourseSelectComponent} from "../CourseSelectComponent";
 import {CourseBookComponent} from "../CourseBookComponent";
-import { URLSearchParams } from '@angular/http';
+import { HttpParams } from '@angular/common/http';
 
 export class MailObject {
   from:string;
@@ -31,34 +31,35 @@ export class MailObject {
     this.bccString=this.bcc.join(",");
   }
 
-  getBody():URLSearchParams {
-    let urlSearchParams = new URLSearchParams();
-    urlSearchParams.append('fromMail', this.from);
-    urlSearchParams.append('subjectMail', this.subject);
-    urlSearchParams.append('emailBody', this.content);
-    urlSearchParams.append('auth_token', CourseBookComponent.courseBook.auth_token);
+  getBody():string {
+    let params = new HttpParams()
+      .set('fromMail', this.from)
+      .set('subjectMail', this.subject)
+      .set('emailBody', this.content)
+      .set('auth_token', CourseBookComponent.courseBook.auth_token);
+      
     if (this.recipientString.length!=0) {
       let recipientBodyString = this.recipientString.replace(" ","");
       var find = ',';
       var re = new RegExp(find, 'g');
       recipientBodyString = recipientBodyString.replace(re,";");
-      urlSearchParams.append('toMail', recipientBodyString);
+      params = params.set('toMail', recipientBodyString);
     }
     if (this.ccString.length!=0) {
       let ccBodyString = this.ccString.replace(" ","");
       var find = ',';
       var re = new RegExp(find, 'g');
       ccBodyString = ccBodyString.replace(re,";");
-      urlSearchParams.append('cc', ccBodyString);
+      params = params.set('cc', ccBodyString);
     }
     if (this.bccString.length!=0) {
       let bccBodyString = this.bccString.replace(" ","");
       var find = ',';
       var re = new RegExp(find, 'g');
       bccBodyString = bccBodyString.replace(re,";");
-      urlSearchParams.append('bcc', bccBodyString);
+      params = params.set('bcc', bccBodyString);
     }
-    return urlSearchParams;
+    return params.toString();
   }
 }
 

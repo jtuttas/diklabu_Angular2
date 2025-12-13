@@ -1,14 +1,14 @@
 import {Inject, Injectable} from "@angular/core";
-import {Http,Response, Headers} from "@angular/http";
-import {Observable} from "rxjs/Observable";
+import {HttpClient, HttpHeaders} from "@angular/common/http";
+import {Observable} from "rxjs";
 import {CourseBookComponent} from "../CourseBookComponent";
 import {AppComponent} from "../app.component";
 import {MailObject} from "../data/MailObject";
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/operator/map';
 import {Config} from "../data/Config";
-import {DOCUMENT} from "@angular/platform-browser/src/dom/dom_tokens";
+import {DOCUMENT} from "@angular/common";
 import {HttpService} from "../loader/HttpService";
+import { map, catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Injectable()
 export class MailService {
@@ -16,10 +16,10 @@ export class MailService {
   constructor (private http: HttpService) {
   }
 
-  private extractData(res: Response) {
+  private extractData(res: any) {
     try {
-      console.log("Receive Mail Servlet: " + JSON.stringify(res.json()));
-      let body = res.json();
+      console.log("Receive Mail Servlet: " + JSON.stringify(res));
+      let body = res;
       return body;
     }
     catch(e) {
@@ -28,37 +28,33 @@ export class MailService {
     }
   }
 
-  private handleError (error: Response | any) {
+  private handleError(error: any) {
     // In a real world app, you might use a remote logging infrastructure
     let errMsg: string;
-    if (error instanceof Response) {
-      const body = error.json() || '';
-      const err = body.error || JSON.stringify(body);
-      errMsg = `${error.status} - ${error.statusText || ''} ${err}`;
+    if (error.error instanceof ErrorEvent) {
+      errMsg = `Error: ${error.error.message}`;
     } else {
-      errMsg = error.message ? error.message : error.toString();
+      errMsg = `Error Code: ${error.status}\nMessage: ${error.message}`;
     }
     console.error(errMsg);
-    return Observable.throw(errMsg);
+    return throwError(() => new Error(errMsg));
   }
 
   sendMail(mail:MailObject) {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/x-www-form-urlencoded;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/MailServlet";  // URL to web API
 
     console.log("body="+mail.getBody());
     return this.http.post(this.url,mail.getBody(),{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
 
   getTemplate(s: string, url:string) {
     url = Config.SERVER+s;  // URL to web API
     return this.http.get(url)
-      .map(res => {return res.text();})
-      .catch(this.handleError);
+      .pipe(map(res => {return res;}), catchError(this.handleError));
   }
 }

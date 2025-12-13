@@ -1,8 +1,6 @@
 import { Injectable }              from '@angular/core';
-import { Http, Response, Headers }          from '@angular/http';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/operator/map';
+import { HttpClient, HttpHeaders }          from '@angular/common/http';
+import { Observable } from 'rxjs';
 import {AppComponent} from "../app.component";
 import {CourseBookComponent} from "../CourseBookComponent";
 import {Pupil} from "../data/Pupil";
@@ -21,86 +19,79 @@ export class TeacherService {
   constructor (private http: HttpService) {}
 
   getTeachers(): Observable<Teacher[]> {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/lehrer/";  // URL to web API
     console.log("get Teacher URL="+this.url);
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
   getCoursesOfTeacher(tid:String): Observable<Course[]> {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/klassenlehrer/"+tid+"/false";  // URL to web API
     console.log("get Teacher URL="+this.url);
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
 
   getTeachersOfCourse(course:Course): Observable<Teacher[]> {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
 
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/lehrer/"+course.id;  // URL to web API
     console.log("get Teacher URL="+this.url);
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
   addTeacherToCourse(teacher:Teacher,course:Course) {
     console.log("Add Teacher: "+JSON.stringify(teacher)+ " to course "+JSON.stringify(course));
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/verwaltung/lehrer/add/";  // URL to web API
     console.log("URL="+this.url);
     var body = {ID_LEHRER: teacher.id, ID_KLASSE:course.id};
     return this.http.post(this.url,body,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
   removeTeacherFromCourse(teacher:Teacher,course:Course) {
     console.log("Remove Teacher: "+JSON.stringify(teacher)+ " to course "+JSON.stringify(course));
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/klasse/verwaltung/lehrer/"+teacher.id+"/"+course.id;  // URL to web API
     console.log("URL="+this.url);
     return this.http.delete(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(map(this.extractData), catchError(this.handleError));
   }
 
 
-  private extractData(res: Response) {
+  private extractData(res: any) {
     console.log("URL="+this.url);
-    console.log("Receive Pupils: "+JSON.stringify(res.json()));
-    let body = res.json();
+    console.log("Receive Pupils: "+JSON.stringify(res));
+    let body = res;
     return body;
   }
 
-  private handleError (error: Response | any) {
-    // In a real world app, you might use a remote logging infrastructure
+  private handleError(error: any) {
     let errMsg: string;
-    if (error instanceof Response) {
-      const body = error.json() || '';
-      const err = body.error || JSON.stringify(body);
-      errMsg = `${error.status} - ${error.statusText || ''} ${err}`;
+    if (error.error instanceof ErrorEvent) {
+      errMsg = `Error: ${error.error.message}`;
     } else {
-      errMsg = error.message ? error.message : error.toString();
+      errMsg = `Error Code: ${error.status}
+Message: ${error.message}`;
     }
     console.error(errMsg);
-    return Observable.throw(errMsg);
+    return throwError(() => new Error(errMsg));
   }
 }

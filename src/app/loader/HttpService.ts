@@ -1,59 +1,105 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/Rx';
-import {
-  Http,
-  RequestOptions,
-  RequestOptionsArgs,
-  Response,
-  Request,
-  Headers,
-  XHRBackend
-} from '@angular/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError, finalize, tap } from 'rxjs/operators';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { AngularReduxRequestOptions } from './angular-redux-request.options';
-import {LoaderService} from "./loader.service";
+import { LoaderService } from "./loader.service";
 
 
 
 
 @Injectable()
-export class HttpService extends Http {
+export class HttpService {
 
 
   constructor(
-    backend: XHRBackend,
-    defaultOptions: AngularReduxRequestOptions,
+    private http: HttpClient,
     private loaderService: LoaderService
   ) {
-    super(backend, defaultOptions);
   }
 
-  get(url: string, options?: RequestOptionsArgs): Observable<any> {
+  get(url: string, options?: any): Observable<any> {
 
     this.showLoader();
 
-    return super.get(this.getFullUrl(url), this.requestOptions(options))
-      .catch(this.onCatch)
-      .do((res: Response) => {
-        this.onSuccess(res);
-      }, (error: any) => {
-        this.onError(error);
-      })
-      .finally(() => {
-        this.onEnd();
-      });
+    return this.http.get(this.getFullUrl(url), this.requestOptions(options))
+      .pipe(
+        tap((res: any) => {
+          this.onSuccess(res);
+        }),
+        catchError((error: any) => {
+          this.onError(error);
+          return this.onCatch(error);
+        }),
+        finalize(() => {
+          this.onEnd();
+        })
+      );
 
   }
 
-  private requestOptions(options?: RequestOptionsArgs): RequestOptionsArgs {
+  post(url: string, body: any, options?: any): Observable<any> {
+    this.showLoader();
+
+    return this.http.post(this.getFullUrl(url), body, this.requestOptions(options))
+      .pipe(
+        tap((res: any) => {
+          this.onSuccess(res);
+        }),
+        catchError((error: any) => {
+          this.onError(error);
+          return this.onCatch(error);
+        }),
+        finalize(() => {
+          this.onEnd();
+        })
+      );
+  }
+
+  put(url: string, body: any, options?: any): Observable<any> {
+    this.showLoader();
+
+    return this.http.put(this.getFullUrl(url), body, this.requestOptions(options))
+      .pipe(
+        tap((res: any) => {
+          this.onSuccess(res);
+        }),
+        catchError((error: any) => {
+          this.onError(error);
+          return this.onCatch(error);
+        }),
+        finalize(() => {
+          this.onEnd();
+        })
+      );
+  }
+
+  delete(url: string, options?: any): Observable<any> {
+    this.showLoader();
+
+    return this.http.delete(this.getFullUrl(url), this.requestOptions(options))
+      .pipe(
+        tap((res: any) => {
+          this.onSuccess(res);
+        }),
+        catchError((error: any) => {
+          this.onError(error);
+          return this.onCatch(error);
+        }),
+        finalize(() => {
+          this.onEnd();
+        })
+      );
+  }
+
+  private requestOptions(options?: any): any {
 
     if (options == null) {
-      options = new AngularReduxRequestOptions();
+      options = {};
     }
 
     if (options.headers == null) {
-      options.headers = new Headers();
+      options.headers = new HttpHeaders();
     }
 
     return options;
@@ -63,15 +109,15 @@ export class HttpService extends Http {
     return url;
   }
 
-  private onCatch(error: any, caught: Observable<any>): Observable<any> {
-    return Observable.throw(error);
+  private onCatch(error: any): Observable<any> {
+    return throwError(() => error);
   }
 
-  private onSuccess(res: Response): void {
+  private onSuccess(res: any): void {
     console.log('Request successful');
   }
 
-  private onError(res: Response): void {
+  private onError(res: any): void {
     console.log('Error, status code: ' + res.status);
   }
 

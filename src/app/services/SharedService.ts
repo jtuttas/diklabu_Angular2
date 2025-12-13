@@ -1,7 +1,6 @@
 import {Injectable} from "@angular/core";
-import {Subject} from "rxjs/Subject";
+import {Subject, Observable} from "rxjs";
 import {CourseBook} from "../data/CourseBook";
-import {Observable} from "rxjs";
 
 @Injectable()
 export class SharedService {

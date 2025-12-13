@@ -5,12 +5,12 @@ import {AppComponent} from "./app.component";
 import {HttpClient, HttpErrorResponse} from "@angular/common/http";
 
 import {Lernfeld} from "./data/Lernfeld";
-import {MessageService} from "primeng/components/common/messageservice";
-import {SelectItem} from "primeng/primeng";
+import {MessageService} from "primeng/api";
+import {SelectItem} from "primeng/api";
 import {Config} from "./data/Config";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {SharedService} from "./services/SharedService";
-import {Subscription} from "rxjs/Subscription";
+import {Subscription} from "rxjs";
 
 
 @Component({
