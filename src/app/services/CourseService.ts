@@ -128,7 +128,6 @@ export class CourseService {
   }
 
   private extractData(res: any) {
-    console.log("URL="+this.url);
     console.log("Receive Data: "+JSON.stringify(res));
     let body = res;
     return body;

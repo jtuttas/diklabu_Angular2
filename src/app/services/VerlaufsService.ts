@@ -22,7 +22,7 @@ export class VerlaufsService {
     var headers = new HttpHeaders();
     headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
     headers = headers.append("Content-Type","application/json;  charset=UTF-8");
-    this.url = Config.SERVER + "/Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate);
+    this.url = Config.SERVER + "Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate);
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));
@@ -32,7 +32,7 @@ export class VerlaufsService {
     var headers = new HttpHeaders();
     headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
     headers = headers.append("Content-Type","application/json;  charset=UTF-8");
-    this.url = Config.SERVER + "/Diklabu/api/v1/verlauf/" + v.ID
+    this.url = Config.SERVER + "Diklabu/api/v1/verlauf/" + v.ID
     console.log("URL="+this.url);
     return this.http.delete(this.url,{headers: headers})
       .pipe(map(this.extractData), catchError(this.handleError));

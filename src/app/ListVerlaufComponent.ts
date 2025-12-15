@@ -78,7 +78,7 @@ export class ListVerlaufComponent {
     this.from = CourseBookComponent.courseBook.fromDate;
     this.to = CourseBookComponent.courseBook.toDate;
     // Make the HTTP request:
-    console.log("URL=" + Config.SERVER + "/Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate));
+    console.log("URL=" + Config.SERVER + "Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate));
     var headers = new HttpHeaders();
     headers = headers.append("auth_token", "" + CourseBookComponent.courseBook.auth_token);
     headers = headers.append("Content-Type", "application/json;  charset=UTF-8");

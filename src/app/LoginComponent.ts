@@ -111,10 +111,9 @@ export class LoginComponent {
             }
           }
         },
-        err => {console.log("got Error:"+JSON.stringify(err));
-          var data = JSON.parse(err);
-          this.messageService.add({severity:'error', summary:'Fehler', detail:data.message});
-
+        err => {
+          console.log("got Error:"+JSON.stringify(err));
+          this.messageService.add({severity:'error', summary:'Fehler', detail:err.message || 'Login fehlgeschlagen'});
         }
 
 

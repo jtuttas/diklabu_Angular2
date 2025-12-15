@@ -137,7 +137,6 @@ export class PupilService {
 
 
   private extractData(res: any) {
-    console.log("URL="+this.url);
     console.log("Receive Pupils: "+JSON.stringify(res));
     let body = res;
     return body;

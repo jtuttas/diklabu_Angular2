@@ -35,7 +35,6 @@ export class LoginService {
 
 
   private extractData(res: any) {
-    console.log("URL="+this.url);
     console.log("Receive Login: "+JSON.stringify(res));
     let body = res;
     return body;
