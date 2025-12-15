@@ -1,10 +1,10 @@
 import {Component, OnDestroy, ViewChild, ViewContainerRef} from '@angular/core';
 
 import {CourseBook} from "./data/CourseBook";
-import {Subscription} from "rxjs/Subscription";
+import {Subscription} from "rxjs";
 import {SharedService} from "./services/SharedService";
 
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 
 import {PupilDetailService} from "./services/PupilDetailService";
 import {AnwesenheitsService} from "./services/AnwesenheitsService";

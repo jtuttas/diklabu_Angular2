@@ -1,8 +1,7 @@
 import { Injectable }              from '@angular/core';
-import { Http, Response, Headers }          from '@angular/http';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/operator/map';
+import { HttpHeaders }          from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 import {AppComponent} from "../app.component";
 import {CourseBookComponent} from "../CourseBookComponent";
 import {CourseBook} from "../data/CourseBook";
@@ -11,9 +10,8 @@ import {Anwesenheitseintrag} from "../data/Anwesenheitseintrag";
 import {Config} from "../data/Config";
 import {PupilDetails} from "../data/PupilDetails";
 import {PupilDetailService} from "./PupilDetailService";
-import {MessageService} from "primeng/components/common/messageservice";
-import {Subject} from "rxjs/Subject";
-import {Subscription} from "rxjs/Subscription";
+import {MessageService} from "primeng/api";
+import {Subject, Subscription} from "rxjs";
 import {HttpService} from "../loader/HttpService";
 
 
@@ -28,88 +26,96 @@ export class AnwesenheitsService {
 
   getAnwesenheit(): Observable<Anwesenheit[]> {
 
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/"+CourseBookComponent.courseBook.course.KNAME+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate)+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.toDate);  // URL to web API
     console.log("URL="+this.url);
 
     return this.http.get(this.url,{headers: headers})
-      .map(data => {AnwesenheitsService.anwesenheit=data.json();return data.json()})
-      .catch(this.handleError);
+      .pipe(
+        map(data => {AnwesenheitsService.anwesenheit=data;return data}),
+        catchError(this.handleError)
+      );
   }
 
   getTodaysAnwesenheit(): Observable<Anwesenheit[]> {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/"+CourseBookComponent.courseBook.course.KNAME;  // URL to web API
     console.log("URL="+this.url);
 
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(
+        map(this.extractData),
+        catchError(this.handleError)
+      );
   }
 
   getTermiondaten(idFilter1:number,idFilter2:number) {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/noauth/termine/"+CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate)+"/"+CourseBook.toSQLString(CourseBookComponent.courseBook.toDate)+"/"+idFilter1+"/"+idFilter2;  // URL to web API
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(
+        map(this.extractData),
+        catchError(this.handleError)
+      );
   }
 
   getTermine() {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/noauth/termine/"
     console.log("URL="+this.url);
     return this.http.get(this.url,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(
+        map(this.extractData),
+        catchError(this.handleError)
+      );
   }
 
 
-  private extractData(res: Response) {
-    console.log("Receive Anwesenheit: "+JSON.stringify(res.json()));
-    let body = res.json();
+  private extractData(res: any) {
+    console.log("Receive Anwesenheit: "+JSON.stringify(res));
+    let body = res;
     return body;
   }
 
-  private handleError (error: Response | any) {
+  private handleError (error: any) {
     // In a real world app, you might use a remote logging infrastructure
     let errMsg: string;
-    if (error instanceof Response) {
-      const body = error.json() || '';
-      const err = body.error || JSON.stringify(body);
-      errMsg = `${error.status} - ${error.statusText || ''} ${err}`;
+    if (error.error instanceof ErrorEvent) {
+      errMsg = `Error: ${error.error.message}`;
     } else {
-      errMsg = error.message ? error.message : error.toString();
+      errMsg = `Error Code: ${error.status}\nMessage: ${error.message}`;
     }
     console.error(errMsg);
-    return Observable.throw(errMsg);
+    return throwError(() => new Error(errMsg));
   }
 
   setAnwesenheit(anwesenheit: Anwesenheitseintrag) {
     console.log("set Anwesneheit: "+JSON.stringify(anwesenheit));
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER+"Diklabu/api/v1/anwesenheit/";  // URL to web API
     console.log("URL="+this.url);
     return this.http.post(this.url,anwesenheit,{headers: headers})
-      .map(this.extractData)
-      .catch(this.handleError);
+      .pipe(
+        map(this.extractData),
+        catchError(this.handleError)
+      );
   }
 
   deleteAnwesenheit(anwesenheit: Anwesenheitseintrag) {
-    var headers = new Headers();
-    headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type","application/json;  charset=UTF-8");
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", ""+CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type","application/json;  charset=UTF-8");
     this.url = Config.SERVER + "Diklabu/api/v1/anwesenheit/" + anwesenheit.ID_SCHUELER + "/" + anwesenheit.DATUM.substring(0,anwesenheit.DATUM.indexOf("T"));  // URL to web API
     console.log("DELETE URL=" + this.url);
     return this.http.delete(this.url,{headers: headers}).subscribe((res) => {

@@ -1,16 +1,15 @@
 import {Component, Input} from "@angular/core";
-import {MenuItem} from "primeng/primeng";
+import {MenuItem} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {LoginService} from "./services/LoginService";
 import {ActivatedRoute, Router} from "@angular/router";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {CourseSelectComponent} from "./CourseSelectComponent";
 import {Config} from "./data/Config";
 
 @Component({
   selector: 'menu',
-  styles: ['.my {text-align: left;}'+
-  '.topleft { position: absolute; left:4px;top:4px;'],
+  styles: ['.my {text-align: left;} .topleft { position: absolute; left:4px;top:4px;}'],
   template: '<div class="topleft"><p-tieredMenu #menu popup="popup" [model]="items" class="my"></p-tieredMenu>\n' +
   '<button type="button" pButton icon="fa fa-list" label="Menu" (click)="menu.toggle($event)"></button></div>'
 })
@@ -25,43 +24,43 @@ export class MenuComponent {
   ngOnInit() {
     if (CourseBookComponent.courseBook.role=="Verwaltung" || CourseBookComponent.courseBook.role=="Admin" || Config.debug) {
       this.items = [
-        {label: 'Verlauf', icon: 'fa-flash', command: event2 => this.showVerlauf(event2)},
+        {label: 'Verlauf', icon: 'fa fa-flash', command: event2 => this.showVerlauf(event2)},
         {
-          label: 'Anwesenheit', icon: 'fa-check',
+          label: 'Anwesenheit', icon: 'fa fa-check',
           items: [
-            {label: 'Übersicht', icon: 'fa-table', command: event2 => this.showAnwesenheit(event2)},
-            {label: 'heute', icon: 'fa-user-plus', command: event2 => this.showTodayAnwesenheit(event2)}
+            {label: 'Übersicht', icon: 'fa fa-table', command: event2 => this.showAnwesenheit(event2)},
+            {label: 'heute', icon: 'fa fa-user-plus', command: event2 => this.showTodayAnwesenheit(event2)}
           ]
         },
-        {label: 'Fehlzeiten', icon: 'fa-hotel', command: event2 => this.showFehlzeiten(event2)},
-        {label: 'Klasse/Betriebe', icon: 'fa-info-circle', command: event2 => this.showBetriebe(event2)},
-       // {label: 'Noten', icon: 'fa-graduation-cap', command: event2 => this.showGrades(event2)},
-       // {label: 'Portfolio', icon: 'fa-certificate', command: event2 => this.showPortfolio(event2)},
+        {label: 'Fehlzeiten', icon: 'fa fa-hotel', command: event2 => this.showFehlzeiten(event2)},
+        {label: 'Klasse/Betriebe', icon: 'fa fa-info-circle', command: event2 => this.showBetriebe(event2)},
+       // {label: 'Noten', icon: 'fa fa-graduation-cap', command: event2 => this.showGrades(event2)},
+       // {label: 'Portfolio', icon: 'fa fa-certificate', command: event2 => this.showPortfolio(event2)},
         {
-          label: 'Verwaltung', icon: 'fa-eye',
+          label: 'Verwaltung', icon: 'fa fa-eye',
           items: [
-            {label: 'Schülerzugehörigkeit', icon: 'fa-table', command: event2 => this.showZugehoerigkeit(event2)},
-            {label: 'Lehrerzugehörigkeit', icon: 'fa-book', command: event2 => this.showLehrerZugehoerigkeit(event2)},
+            {label: 'Schülerzugehörigkeit', icon: 'fa fa-table', command: event2 => this.showZugehoerigkeit(event2)},
+            {label: 'Lehrerzugehörigkeit', icon: 'fa fa-book', command: event2 => this.showLehrerZugehoerigkeit(event2)},
           ]
         },
-        {label: 'Logout', icon: 'fa-times', command: event2 => this.logout(event2)}
+        {label: 'Logout', icon: 'fa fa-times', command: event2 => this.logout(event2)}
       ];
 
     }
     else {
       this.items = [
-        {label: 'Verlauf', icon: 'fa-flash', command: event2 => this.showVerlauf(event2)},
+        {label: 'Verlauf', icon: 'fa fa-flash', command: event2 => this.showVerlauf(event2)},
         {
-          label: 'Anwesenheit', icon: 'fa-check',
+          label: 'Anwesenheit', icon: 'fa fa-check',
           items: [
-            {label: 'Übersicht', icon: 'fa-table', command: event2 => this.showAnwesenheit(event2)},
-            {label: 'heute', icon: 'fa-user-plus', command: event2 => this.showTodayAnwesenheit(event2)}
+            {label: 'Übersicht', icon: 'fa fa-table', command: event2 => this.showAnwesenheit(event2)},
+            {label: 'heute', icon: 'fa fa-user-plus', command: event2 => this.showTodayAnwesenheit(event2)}
           ]
         },
-        {label: 'Fehlzeiten', icon: 'fa-hotel', command: event2 => this.showFehlzeiten(event2)},
-        {label: 'Klasse/Betriebe', icon: 'fa-info-circle', command: event2 => this.showBetriebe(event2)},
-        {label: 'Noten', icon: 'fa-graduation-cap', command: event2 => this.showGrades(event2)},
-        {label: 'Logout', icon: 'fa-times', command: event2 => this.logout(event2)}
+        {label: 'Fehlzeiten', icon: 'fa fa-hotel', command: event2 => this.showFehlzeiten(event2)},
+        {label: 'Klasse/Betriebe', icon: 'fa fa-info-circle', command: event2 => this.showBetriebe(event2)},
+        {label: 'Noten', icon: 'fa fa-graduation-cap', command: event2 => this.showGrades(event2)},
+        {label: 'Logout', icon: 'fa fa-times', command: event2 => this.logout(event2)}
       ];
     }
   }

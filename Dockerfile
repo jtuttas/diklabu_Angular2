@@ -1,7 +1,7 @@
 # Multi-stage Build für Angular Anwendung
 
 # Stage 1: Build der Angular Anwendung
-FROM node:10-alpine AS build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
@@ -9,22 +9,21 @@ WORKDIR /app
 COPY package*.json ./
 
 # Dependencies installieren
-# Für ältere Angular-Versionen ist --legacy-peer-deps wichtig
-RUN npm install --legacy-peer-deps
+RUN npm install
 
 # Quellcode kopieren
 COPY . .
 
 # Angular Anwendung für Produktion bauen
-# Verwende development build für bessere Kompatibilität
+# Verwende production build 
 # Setze base-href auf / für Docker-Deployment
-RUN npm run build -- --base-href /
+RUN npm run build -- --configuration production --base-href /
 
 # Stage 2: Nginx Server für die Angular App
 FROM nginx:alpine
 
 # Build-Dateien aus der Build-Stage kopieren
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/dist/diklabu /usr/share/nginx/html
 
 # SSL-Verzeichnis erstellen
 RUN mkdir -p /etc/nginx/ssl

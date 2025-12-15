@@ -1,5 +1,5 @@
 import {Component} from "@angular/core";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {PupilDetailService} from "./services/PupilDetailService";
 import {Pupil} from "./data/Pupil";
 import {CourseBookComponent} from "./CourseBookComponent";
@@ -50,7 +50,7 @@ export class PupilImageComponent {
         });
     }
   }
-  private onBeforeSend(event) {
+  onBeforeSend(event) {
     console.log("On BeforeSend!")
     event.xhr.setRequestHeader("auth_token", ""+CourseBookComponent.courseBook.auth_token);
   }

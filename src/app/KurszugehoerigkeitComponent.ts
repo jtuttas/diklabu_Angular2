@@ -2,9 +2,9 @@ import {ChangeDetectorRef, Component, ViewChild} from "@angular/core";
 import {Pupil} from "./data/Pupil";
 import {CourseSelectComponent} from "./CourseSelectComponent";
 import {SharedService} from "./services/SharedService";
-import {Subscription} from "rxjs/Subscription";
+import {Subscription} from "rxjs";
 import {PupilService} from "./services/PupilService";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {CourseService} from "./services/CourseService";
 @Component({

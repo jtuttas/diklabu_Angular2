@@ -2,12 +2,11 @@ import {Component, EventEmitter, Host, Input, Output, ViewChild, ViewContainerRe
 import {AppComponent} from "./app.component";
 import {Verlauf} from "./data/Verlauf";
 import {CourseBookComponent} from "./CourseBookComponent";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {VerlaufsService} from "./services/VerlaufsService";
-import {SelectItem} from "primeng/primeng";
+import {SelectItem} from "primeng/api";
 import {SharedService} from "./services/SharedService";
-import {Subscription} from "rxjs/Subscription";
-import {bootstrapItem} from "@angular/cli/lib/ast-tools";
+import {Subscription} from "rxjs";
 import {CourseBook} from "./data/CourseBook";
 
 

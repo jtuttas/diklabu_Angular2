@@ -1,19 +1,18 @@
 import {Component} from "@angular/core";
-import {MenuItem} from "primeng/primeng";
-import {Http, Headers} from "@angular/http";
+import {MenuItem} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {AppComponent} from "./app.component";
 import {CourseBook} from "./data/CourseBook";
 import {HttpErrorResponse} from "@angular/common/http";
 import {DokuService} from "./services/DokuService";
-import {Observable} from "rxjs/Observable";
+import {Observable} from "rxjs";
 import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'doku',
-  styles: ['p-splitButton {position: absolute; top: 4px; right: 4px;} img {position: absolute;top: 4px;right: 100px;}'],
+  styles: ['p-splitButton {position: absolute; top: 4px; right: 4px; z-index: 100;} img {position: absolute;top: 4px;right: 110px; z-index: 100;}'],
   template: '<div *ngIf="dokuService.isVisible()" class="doku" ><img [src]="imgSrc"/>' +
-  '<p-splitButton  label="Doku" icon="fa-check" (onClick)="create()" [model]="items" ></p-splitButton></div>'
+  '<p-splitButton  label="Doku" icon="fa fa-file-text" (onClick)="create()" [model]="items" ></p-splitButton></div>'
 })
 export class DokuComponent {
   private type: string = "pdf";
@@ -29,12 +28,12 @@ export class DokuComponent {
   ngOnInit() {
     this.items = [
       {
-        label: 'pdf', icon: 'fa-file-pdf-o', command: () => {
+        label: 'pdf', icon: 'fa fa-file-pdf-o', command: () => {
         this.createPdf();
       }
       },
       {
-        label: 'xlsx', icon: 'fa-file-excel-o', command: () => {
+        label: 'xlsx', icon: 'fa fa-file-excel-o', command: () => {
         this.createXlsx();
       }
       }

@@ -4,17 +4,11 @@ import {HttpErrorResponse} from "@angular/common/http";
 import {AppComponent} from "./app.component";
 import {CourseBook} from "./data/CourseBook";
 
-import 'rxjs/add/operator/startWith';
-import 'rxjs/add/observable/merge';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/debounceTime';
-import 'rxjs/add/operator/distinctUntilChanged';
-import 'rxjs/add/observable/fromEvent';
 import {CourseBookComponent} from "./CourseBookComponent";
 import {SharedService} from "./services/SharedService";
-import {Subscription} from "rxjs/Subscription";
-import {MessageService} from "primeng/components/common/messageservice";
-import {Headers} from '@angular/http';
+import {Subscription} from "rxjs";
+import {MessageService} from "primeng/api";
+import {HttpHeaders} from "@angular/common/http";
 import {VerlaufsService} from "./services/VerlaufsService";
 import {Config} from "./data/Config";
 
@@ -84,10 +78,10 @@ export class ListVerlaufComponent {
     this.from = CourseBookComponent.courseBook.fromDate;
     this.to = CourseBookComponent.courseBook.toDate;
     // Make the HTTP request:
-    console.log("URL=" + Config.SERVER + "/Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate));
-    var headers = new Headers();
-    headers.append("auth_token", "" + CourseBookComponent.courseBook.auth_token);
-    headers.append("Content-Type", "application/json;  charset=UTF-8");
+    console.log("URL=" + Config.SERVER + "Diklabu/api/v1/verlauf/" + CourseBookComponent.courseBook.course.KNAME + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.fromDate) + "/" + CourseBook.toSQLString(CourseBookComponent.courseBook.toDate));
+    var headers = new HttpHeaders();
+    headers = headers.append("auth_token", "" + CourseBookComponent.courseBook.auth_token);
+    headers = headers.append("Content-Type", "application/json;  charset=UTF-8");
 
     this.verlaufsService.getVerlauf().subscribe(data => {
         console.log("Verlauf=" + JSON.stringify(data));

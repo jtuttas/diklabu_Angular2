@@ -5,8 +5,8 @@ import {AppComponent} from "./app.component";
 import {HttpClient, HttpErrorResponse} from "@angular/common/http";
 
 import {Lernfeld} from "./data/Lernfeld";
-import {MessageService} from "primeng/components/common/messageservice";
-import {SelectItem} from "primeng/primeng";
+import {MessageService} from "primeng/api";
+import {SelectItem} from "primeng/api";
 import {Config} from "./data/Config";
 import {AnwesenheitsService} from "./services/AnwesenheitsService";
 import {Termin} from "./data/Termin";

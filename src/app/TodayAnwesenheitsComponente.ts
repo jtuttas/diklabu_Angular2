@@ -1,9 +1,9 @@
 import {Component, ViewChild} from "@angular/core";
 import {SharedService} from "./services/SharedService";
 import {AnwesenheitsService} from "./services/AnwesenheitsService";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {Pupil} from "./data/Pupil";
-import {Subscription} from "rxjs/Subscription";
+import {Subscription} from "rxjs";
 import {CourseSelectComponent} from "./CourseSelectComponent";
 import {APupil} from "./data/APupil";
 import {CourseService} from "./services/CourseService";

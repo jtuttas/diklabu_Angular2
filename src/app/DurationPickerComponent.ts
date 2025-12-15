@@ -1,6 +1,5 @@
-///<reference path="../../node_modules/@angular/core/src/metadata/directives.d.ts"/>
 import {Component, EventEmitter, Input, Output, ViewContainerRef} from '@angular/core';
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 
 @Component({

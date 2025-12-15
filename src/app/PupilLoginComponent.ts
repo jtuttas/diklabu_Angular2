@@ -1,6 +1,6 @@
 import {Component} from "@angular/core";
 import {PupilDetailService} from "./services/PupilDetailService";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {PupilDetails} from "./data/PupilDetails";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {LoginService} from "./services/LoginService";

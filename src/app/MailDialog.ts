@@ -1,7 +1,7 @@
 import {Component, Input} from "@angular/core";
 import {MailObject} from "./data/MailObject";
 import {MailService} from "./services/MailService";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 
 @Component({
   selector: 'sendmail',

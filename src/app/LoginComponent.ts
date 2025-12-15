@@ -1,7 +1,6 @@
 import {Component} from "@angular/core";
 import {LoginService} from "./services/LoginService";
-import {decimalDigest} from "@angular/compiler/src/i18n/digest";
-import {MessageService} from "primeng/components/common/messageservice";
+import {MessageService} from "primeng/api";
 import {CourseBookComponent} from "./CourseBookComponent";
 import {Router} from "@angular/router";
 import {Config} from "./data/Config";
@@ -112,10 +111,9 @@ export class LoginComponent {
             }
           }
         },
-        err => {console.log("got Error:"+JSON.stringify(err));
-          var data = JSON.parse(err);
-          this.messageService.add({severity:'error', summary:'Fehler', detail:data.message});
-
+        err => {
+          console.log("got Error:"+JSON.stringify(err));
+          this.messageService.add({severity:'error', summary:'Fehler', detail:err.message || 'Login fehlgeschlagen'});
         }
 
 

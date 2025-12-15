@@ -48,4 +48,4 @@ const appRoutes: Routes = [
 
 ];
 
-export var routing: ModuleWithProviders = RouterModule.forRoot(appRoutes);
+export var routing: ModuleWithProviders<any> = RouterModule.forRoot(appRoutes);

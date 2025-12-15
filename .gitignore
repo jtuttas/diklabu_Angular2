@@ -48,3 +48,6 @@ Thumbs.db
 /ssl/*.pem
 config/server.cert
 config/server.key
+
+.angular/cache
+
