@@ -1,7 +1,7 @@
 # Multi-stage Build für Angular Anwendung
 
 # Stage 1: Build der Angular Anwendung
-FROM node:10-alpine AS build
+FROM node:25-alpine AS build
 
 WORKDIR /app
 
